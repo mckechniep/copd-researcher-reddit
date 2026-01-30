@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>COPD Decision Engine</title>
+    <link rel="stylesheet" href="./game/game.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>COPD Decision Engine</h1>
+        <p class="sub">
+          Rule-based recommendations for education/prototyping. Not medical
+          advice.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Inputs</h2>
+
+        <div class="grid">
+          <label>
+            Confirmed COPD (spirometry post-BD FEV1/FVC &lt; 0.70)?
+            <select id="confirmedCopd">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No / Unknown</option>
+            </select>
+          </label>
+
+          <label>
+            Current inhaler status
+            <select id="inhalerStatus">
+              <option value="none">None</option>
+              <option value="dual" selected>LABA + LAMA</option>
+              <option value="triple">Triple (LABA + LAMA + ICS)</option>
+            </select>
+          </label>
+
+          <label>
+            Moderate exacerbations (past 12 months)
+            <input id="moderateExac" type="number" min="0" step="1" value="0" />
+          </label>
+
+          <label>
+            Severe exacerbation (hospitalized) in past 12 months?
+            <select id="severeExac">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Blood eosinophils (cells/µL)
+            <input id="eos" type="number" min="0" step="1" value="150" />
+          </label>
+
+          <label>
+            FEV1 % predicted (optional)
+            <input
+              id="fev1pct"
+              type="number"
+              min="0"
+              max="120"
+              step="1"
+              value="55"
+            />
+          </label>
+
+          <label>
+            Chronic bronchitis phenotype (mucus + cough most days)?
+            <select id="chronicBronchitis">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Significant mucus right now?
+            <select id="mucusNow">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Dyspnea persists despite optimized inhalers?
+            <select id="dyspneaPersists">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Current smoker?
+            <select id="smoker">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Still exacerbating on current regimen?
+            <select id="stillExacerbating">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Emphysema-predominant (minimal mucus, air-trapping dominant)?
+            <select id="emphysemaPred">
+              <option value="no" selected>No / unknown</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="runBtn">Run</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Output</h2>
+        <pre id="output" class="output">(Run to see recommendations.)</pre>
+      </section>
+    </div>
+
+    <script type="module" src="./game/game.ts"></script>
+  </body>
+</html>

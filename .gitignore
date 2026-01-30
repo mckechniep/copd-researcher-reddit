@@ -1,0 +1,13 @@
+# data outputs
+data/
+*.sqlite3
+
+# python
+**/.venv/
+**/__pycache__/
+*.pyc
+.env
+
+# node
+**/node_modules/
+**/dist/
